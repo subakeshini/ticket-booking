@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Booking</title>
+  <style>
+    body {
+  font-family: sans-serif;
+  background: #f4f4f4;
+  padding: 20px;
+}
+
+.container {
+  max-width: 600px;
+  margin: auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #ccc;
+}
+
+label {
+  display: block;
+  margin: 15px 0 5px;
+}
+
+input, select {
+  padding: 8px;
+  width: 100%;
+  margin-top: 5px;
+}
+
+.ticket-controls {
+  display: flex;
+  align-items: center;
+}
+
+.ticket-controls button {
+  width: 30px;
+  height: 30px;
+}
+
+.ticket-controls input {
+  width: 60px;
+  text-align: center;
+  margin: 0 10px;
+}
+
+ul#bookingList {
+  list-style: none;
+  padding: 0;
+}
+
+ul#bookingList li {
+  background: #eef;
+  padding: 10px;
+  margin: 10px 0;
+  position: relative;
+  border-left: 5px solid #339;
+}
+
+ul#bookingList li button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: red;
+  color: white;
+  border: none;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+input:focus {
+  outline: 2px solid #339;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Event Registration</h2>
+    <form id="bookingForm">
+      <label>
+        Name: <input type="text" name="name" required>
+      </label>
+
+      <label>
+        Email: <input type="email" name="email" required>
+      </label>
+
+      <label>
+        Phone: <input type="tel" name="phone" required maxlength="10">
+      </label>
+
+      <label>
+        Event Date: <input type="date" name="date" required>
+      </label>
+
+      <label>Ticket Type:</label>
+      <label><input type="radio" name="type" value="Regular" required> Regular (₹500)</label>
+      <label><input type="radio" name="type" value="VIP"> VIP (₹1000)</label>
+      <label><input type="radio" name="type" value="Student"> Student (₹300)</label>
+
+      <label>
+        Tickets:
+        <div class="ticket-controls">
+          <button type="button" id="decrease">−</button>
+          <input type="number" id="ticketCount" value="1" min="1" readonly>
+          <button type="button" id="increase">+</button>
+        </div>
+      </label>
+
+      <p>Total Price: ₹<span id="totalPrice">0</span></p>
+
+      <button type="submit">Confirm Booking</button>
+    </form>
+
+    <h3>Booking History</h3>
+    <ul id="bookingList"></ul>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
